@@ -110,8 +110,7 @@ export function LoginForm() {
       <div className="rounded-lg border border-dashed border-border bg-muted/50 p-3">
         <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Demo credentials</p>
         <div className="mt-1.5 grid gap-1 text-xs text-muted-foreground">
-          <p><span className="font-medium text-foreground">AHOD</span> · ahod@cit.edu / ahod123</p>
-          <p><span className="font-medium text-foreground">HOD</span> · hod@cit.edu / hod123</p>
+          <p><span className="font-medium text-foreground">Admin</span> · admin@cse.edu / ChangeMe!123</p>
         </div>
       </div>
 
