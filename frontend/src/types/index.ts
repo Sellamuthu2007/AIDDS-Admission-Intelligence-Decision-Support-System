@@ -202,6 +202,7 @@ export interface ApplicationsPayload {
   page: number;
   pageSize: number;
   totalPages: number;
+  pagination?: PaginationResponse;
   facets: {
     communities: string[];
     districts: string[];
@@ -317,6 +318,7 @@ export interface StudentSearchPayload {
   page: number;
   pageSize: number;
   totalPages: number;
+  pagination?: PaginationResponse;
   facets: {
     districts: string[];
     communities: string[];
@@ -423,4 +425,20 @@ export interface PageMeta {
   pageSize: number;
   total: number;
   totalPages: number;
+}
+
+export interface PaginationResponse {
+  page: number;
+  page_size: number;
+  total: number;
+  total_pages: number;
+}
+
+export interface StandardResponse<T> {
+  status: 'success' | 'error';
+  message: string;
+  data: T;
+  pagination?: PaginationResponse;
+  timestamp: string;
+  request_id: string;
 }
