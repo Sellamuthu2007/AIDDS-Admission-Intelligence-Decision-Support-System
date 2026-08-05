@@ -9,7 +9,7 @@ import type {
 
 export const APP_NAME = 'CSE Admissions Analytics';
 export const APP_SHORT_NAME = 'AIDDS';
-export const DEPARTMENT = 'Computer Science Engineering';
+export const DEPARTMENT = 'CSE';
 export const COLLEGE_NAME = 'Chennai Institute of Technology';
 export const ACADEMIC_YEARS = ['2023-24', '2024-25', '2025-26', '2026-27'];
 export const CURRENT_ACADEMIC_YEAR = '2026-27';
