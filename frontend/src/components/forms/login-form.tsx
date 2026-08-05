@@ -119,7 +119,7 @@ export function LoginForm() {
 
         <div className="flex items-center justify-center gap-1.5 pt-4 text-xs text-zinc-400 dark:text-zinc-500 border-t border-zinc-100 dark:border-zinc-800/60">
           <ShieldCheck className="h-3.5 w-3.5 text-zinc-400" />
-          <span>Restricted Portal · Authorized CSE Staff Only</span>
+          <span>Authorized CSE Staff Only</span>
         </div>
       </form>
     </div>

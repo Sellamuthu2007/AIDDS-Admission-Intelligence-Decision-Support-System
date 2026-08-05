@@ -15,30 +15,19 @@ function CampusHero() {
         alt="Campus Background"
         fill
         priority
-        className="object-cover object-center opacity-70"
+        className="object-cover object-center"
       />
       
-      {/* Subtle overlay to enhance text readability */}
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/30 to-black/60 z-10" />
+      {/* Subtle gradient overlay at top for text readability */}
+      <div className="absolute inset-0 bg-gradient-to-b from-zinc-950/40 to-transparent z-10" />
 
-      {/* Modern gradient overlays for depth and text legibility */}
-      <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/40 to-zinc-950/10 z-20" />
-
-      {/* Header Badge */}
-      <div className="relative z-30 flex items-center gap-2">
-        <div className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-        <span className="text-xs font-mono font-medium tracking-wider text-zinc-200 uppercase">
-          AIDDS Portal
-        </span>
+      {/* Header Badge with glass effect */}
+      <div className="relative z-20 flex items-center gap-2">
       </div>
 
       {/* Bottom Content / Typography */}
-      <div className="relative z-30 max-w-xl space-y-4">
-        <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-white/10 backdrop-blur-md border border-white/20 text-xs font-mono text-zinc-100">
-          <span>Department of {DEPARTMENT}</span>
-        </div>
-        
-        <h2 className="text-3xl font-bold tracking-tight text-white leading-snug font-['FK_Grotesk',_'pplxSans',_Inter,_sans-serif]">
+      <div className="relative z-20 max-w-xl space-y-4">          
+        <h2 className="text-3xl font-bold tracking-tight text-white leading-snug">
           Admission Intelligence & Decision Dashboard System
         </h2>
       </div>
