@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     template: '%s | CSE Admissions Analytics',
   },
   description:
-    'Enterprise admission intelligence and decision support dashboard for the Computer Science Engineering department.',
+    'Admission Intelligence and Decision Dashboard System for the Computer Science Engineering department.',
   applicationName: 'AIDDS',
   authors: [{ name: 'CSE Department' }],
   openGraph: {

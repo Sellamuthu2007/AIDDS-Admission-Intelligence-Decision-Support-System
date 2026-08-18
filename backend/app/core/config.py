@@ -73,10 +73,10 @@ class Settings(BaseSettings):
     ALLOWED_DOCUMENT_EXTENSIONS: List[str] = [".pdf", ".jpg", ".jpeg", ".png"]
 
     # Admin bootstrap
-    ADMIN_EMAIL: str = "admin@cse.edu"
+    ADMIN_EMAIL: str = "hod@citchennai.net"
     ADMIN_USERNAME: str = "admin"
     ADMIN_NAME: str = "Department Administrator"
-    ADMIN_PASSWORD: str = "ChangeMe!123"
+    ADMIN_PASSWORD: str = "qwerty"
 
     # Bootstrap roles
     BOOTSTRAP_ROLES: List[str] = [Roles.AHOD, Roles.HOD, Roles.FACULTY, Roles.ADMINISTRATOR, Roles.READ_ONLY]
