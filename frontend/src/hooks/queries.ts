@@ -2,9 +2,12 @@
 
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '@/services/api';
+import { useAuthStore } from '@/store/auth-store';
+import type { AuthSession } from '@/types';
 import type {
   ApplicationsQuery,
   StudentSearchQuery,
+  User,
 } from '@/types';
 
 export const queryKeys = {
@@ -101,11 +104,17 @@ export function useSummary(year?: string) {
 
 export function useLogin() {
   const queryClient = useQueryClient();
+  const { login } = useAuthStore();
   return useMutation({
     mutationFn: ({ email, password, remember }: { email: string; password: string; remember: boolean }) =>
       api.login(email, password, remember),
-    onSuccess: () => {
+    onSuccess: (session: { user: User; access_token: string; expires_in: number; refresh_token: string; token_type: string; refresh_expires_in: number; remember?: boolean }) => {
       queryClient.clear();
+      login({
+        user: session.user,
+        token: session.access_token,
+        expiresAt: new Date(Date.now() + session.expires_in * 1000).toISOString(),
+      });
     },
   });
 }

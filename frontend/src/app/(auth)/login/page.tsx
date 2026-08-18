@@ -18,18 +18,30 @@ function CampusHero() {
         className="object-cover object-center"
       />
       
-      {/* Subtle gradient overlay at top for text readability */}
-      <div className="absolute inset-0 bg-gradient-to-b from-zinc-950/40 to-transparent z-10" />
+      {/* Enhanced gradient overlay at top for text readability without hiding the image */}
+      <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/50 to-transparent z-10" />
 
       {/* Header Badge with glass effect */}
       <div className="relative z-20 flex items-center gap-2">
+        <div className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+        <span className="px-2 py-0.5 rounded-md bg-white/10 backdrop-blur-sm border border-white/20 text-xs font-mono font-medium tracking-wider text-white uppercase">
+          AIDDS Portal
+        </span>
       </div>
 
       {/* Bottom Content / Typography */}
-      <div className="relative z-20 max-w-xl space-y-4">          
-        <h2 className="text-3xl font-bold tracking-tight text-white leading-snug">
+      <div className="relative z-20 max-w-xl space-y-4">
+        <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-white/10 backdrop-blur-md border border-white/20 text-xs font-mono text-white">
+          <span>Department of {DEPARTMENT}</span>
+        </div>
+        
+        <h2 className="text-3xl font-bold tracking-tight text-white leading-snug font-['FK_Grotesk',_'pplxSans',_Inter,_sans-serif]">
           Admission Intelligence & Decision Dashboard System
         </h2>
+
+        <p className="text-sm text-zinc-200 font-normal leading-relaxed">
+          Advanced analytics and automated data processing for streamlined departmental operations and candidate evaluation.
+        </p>
       </div>
     </div>
   );

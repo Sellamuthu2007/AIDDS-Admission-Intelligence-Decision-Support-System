@@ -1,11 +1,11 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { Eye, EyeOff, Lock, LogIn, Mail, ShieldCheck } from 'lucide-react';
-import { useRouter } from 'next/navigation';
+import { Eye, EyeOff, Lock, LogIn, Mail, ShieldCheck, GraduationCap } from 'lucide-react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ApiError } from '@/services/api';
@@ -27,22 +27,37 @@ export function LoginForm() {
   const login = useAuthStore((state) => state.login);
   const router = useRouter();
   const loginMutation = useLogin();
+  const searchParams = useSearchParams();
+
+  // Pre-populate email and password from URL search parameters
+  const prefillEmail = searchParams.get('email') || '';
+  const prefillPassword = searchParams.get('password') || '';
 
   const {
     register,
     handleSubmit,
+    setValue,
     formState: { errors },
   } = useForm<FormValues>({
     resolver: zodResolver(schema),
-    defaultValues: { email: '', password: '', remember: false },
+    defaultValues: { email: prefillEmail || '', password: prefillPassword || '', remember: false },
   });
+
+  // Set values from URL search parameters on initial render
+  useEffect(() => {
+    if (prefillEmail) {
+      setValue('email', prefillEmail);
+    }
+    if (prefillPassword) {
+      setValue('password', prefillPassword);
+    }
+  }, [prefillEmail, prefillPassword, setValue]);
 
   const onSubmit = (values: FormValues) => {
     loginMutation.mutate(
       { email: values.email, password: values.password, remember: values.remember },
       {
-        onSuccess: (session: AuthSession & { remember?: boolean }) => {
-          login({ user: session.user, token: session.token, expiresAt: session.expiresAt });
+        onSuccess: (session: AuthSession) => {
           toast(`Welcome back, ${session.user.name.split(' ')[0]}`, {
             tone: 'success',
             description: 'You have signed in successfully.',
@@ -65,7 +80,7 @@ export function LoginForm() {
             <Input
               label="Email address"
               type="email"
-              placeholder="ahod@cit.edu"
+              placeholder="hod@citchennai.net"
               autoComplete="email"
               icon={<Mail className="h-4 w-4 text-zinc-400" />}
               error={errors.email?.message}
@@ -117,7 +132,15 @@ export function LoginForm() {
           {loginMutation.isPending ? 'Signing in…' : 'Sign In'}
         </Button>
 
-        <div className="flex items-center justify-center gap-1.5 pt-4 text-xs text-zinc-400 dark:text-zinc-500 border-t border-zinc-100 dark:border-zinc-800/60">
+        <div className="rounded-lg border border-dashed border-border bg-muted/50 p-3">
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Demo credentials</p>
+          <div className="mt-1.5 grid gap-1 text-xs text-muted-foreground">
+            <p><span className="font-medium text-foreground">HOD</span> · hod@citchennai.net / qwerty</p>
+            <p><span className="font-medium text-foreground">AHOD</span> · ahod@citchennai.net / qwerty</p>
+          </div>
+        </div>
+
+        <div className="flex items-center justify-center gap-2 pt-1">
           <ShieldCheck className="h-3.5 w-3.5 text-zinc-400" />
           <span>Authorized CSE Staff Only</span>
         </div>
